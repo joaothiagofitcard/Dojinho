@@ -3,6 +3,7 @@ using Dojinho.Domain;
 using Dojinho.Domain.BaseCliente;
 using Dojinho.Domain.FitcarAutorizador;
 using Dojinho.Domain.Icode;
+using Dojinho.Services;
 using Dojinho.Services.BaseCliente;
 using Dojinho.Services.Interfaces.BaseCliente;
 using Dojinho.Services.Interfaces.Icode;
@@ -42,7 +43,8 @@ namespace Dojinho.Testes
         [TestMethod]
         public void DeveRetornarCondutorNaoLocalizadoQuandoCondutorForNull()
         {
-            var resultado = _service.ValidarCondutor(null, "", _bancoCliente, "", _codigoCliente, new Veiculo(), new Requisicao());
+            var parametros = new ParametrosValidarCondutor(null, "", _bancoCliente, "", _codigoCliente, new Veiculo(), new Requisicao());
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.CondutorNaoLocalizado, resultado);
         }
@@ -53,9 +55,11 @@ namespace Dojinho.Testes
         [TestMethod]
         public void DeveRetornarCondutorBloqueadoQuandoStatusForFalse()
         {
-            var condutor = new Condutor { status = false };
+            var condutor = new Condutor { Status = false };
 
-            var resultado = _service.ValidarCondutor(condutor, "", _bancoCliente, "", _codigoCliente, new Veiculo(), new Requisicao());
+            var parametros = new ParametrosValidarCondutor(condutor, "", _bancoCliente, "", _codigoCliente, new Veiculo(), new Requisicao());
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.CondutorBloqueado, resultado);
         }
@@ -70,7 +74,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = "123"
             };
 
@@ -79,9 +83,11 @@ namespace Dojinho.Testes
                 Senha = "4321",
                 DescricaoEntrada = "POS",
                 ModoEntrada = ModoEntrada.POS
-            };           
+            };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaIncorreta, resultado);
         }
@@ -96,7 +102,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = CondutorService.GetMD5Hash("123")
             };
 
@@ -107,7 +113,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.POS
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaIncorreta, resultado);
         }
@@ -122,7 +130,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = "123"
             };
 
@@ -133,7 +141,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.TEF
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaIncorreta, resultado);
         }
@@ -148,7 +158,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = CondutorService.GetMD5Hash("123")
             };
 
@@ -159,7 +169,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.TEF
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaIncorreta, resultado);
         }
@@ -173,7 +185,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = "123"
             };
 
@@ -184,7 +196,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.Manual
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaIncorreta, resultado);
         }
@@ -194,11 +208,11 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = "123",
                 ValidadeCNH = DateTime.Today.AddDays(-10),
                 ToleranciaCnhVencida = 0,
-                tipoRestricaoValidadeCnh = true
+                TipoRestricaoValidadeCnh = true
             };
 
             var veiculo = new Veiculo();
@@ -216,7 +230,9 @@ namespace Dojinho.Testes
                 .Setup(x => x.ObterPermissao(It.IsAny<int>(), Permissao.MenuRestricao))
                 .Returns(permissao);
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.CNHVencida, resultado);
         }
@@ -226,7 +242,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = null
             };
 
@@ -237,7 +253,10 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.POS
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             _condutorRepositoryMock.Verify(x => x.CadastrarSenha(condutor, requisicao.Senha, _bancoCliente), Times.Once);
 
@@ -249,7 +268,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = null
             };
 
@@ -260,7 +279,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.POS
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, new Veiculo(), requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.SenhaMinimo2Digitos, resultado);
         }
@@ -270,7 +291,7 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = CondutorService.GetMD5Hash("123"),
                 IntervaloAbastecimento = 10,
                 UltimoAbastecimento = 5
@@ -289,7 +310,9 @@ namespace Dojinho.Testes
                 ModoEntrada = ModoEntrada.POS
             };
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.TempoIntervaloCondutorExcedido, resultado);
         }
@@ -302,11 +325,11 @@ namespace Dojinho.Testes
         {
             var condutor = new Condutor
             {
-                status = true,
+                Status = true,
                 Senha = CondutorService.GetMD5Hash("123"),
                 ValidadeCNH = DateTime.Today.AddDays(-10),
                 ToleranciaCnhVencida = 0,
-                tipoRestricaoValidadeCnh = true
+                TipoRestricaoValidadeCnh = true
             };
 
             var veiculo = new Veiculo();
@@ -324,7 +347,9 @@ namespace Dojinho.Testes
                 .Setup(x => x.ObterPermissao(It.IsAny<int>(), Permissao.MenuRestricao))
                 .Returns(permissao);
 
-            var resultado = _service.ValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+            var parametros = new ParametrosValidarCondutor(condutor, requisicao.Senha, _bancoCliente, requisicao.DescricaoEntrada, _codigoCliente, veiculo, requisicao);
+
+            var resultado = _service.ValidarCondutor(parametros);
 
             Assert.AreEqual(ERetorno.CNHVencida, resultado);
         }
@@ -336,7 +361,7 @@ namespace Dojinho.Testes
             {
                 ValidadeCNH = DateTime.Today.AddDays(-10),
                 ToleranciaCnhVencida = 0,
-                tipoRestricaoValidadeCnh = true
+                TipoRestricaoValidadeCnh = true
             };
 
             var permissao = new PermissaoXCliente();
